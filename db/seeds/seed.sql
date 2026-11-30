@@ -1,0 +1,2 @@
+-- Sample data (events, venues, shows, etc.) goes here once the schema is final.
+-- Run with: npm run db:seed

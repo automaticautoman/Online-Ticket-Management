@@ -1,0 +1,7 @@
+-- ============================================================
+-- Ticketwala Extended: database schema
+-- ============================================================
+-- PLACEHOLDER. Paste the final schema from the ERD here
+-- (CREATE TABLE statements, keys, constraints, indexes, views,
+-- triggers, functions). Run it with: npm run db:setup
+-- ============================================================
