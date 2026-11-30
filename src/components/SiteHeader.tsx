@@ -1,30 +1,57 @@
 import Link from "next/link";
+import { getUser } from "@/lib/auth";
+import { logout } from "@/app/login/actions";
 
-const nav = [
-  { href: "/movies", label: "Movies" },
-  { href: "/events", label: "Events" },
-  { href: "/sports", label: "Sports" },
-  { href: "/theatre", label: "Theatre" },
-];
-
-// Layout shell only. Restyle to match the original site once we pull its look.
-export default function SiteHeader() {
+export function Logo() {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-4">
-        <Link href="/" className="text-xl font-bold tracking-tight">
-          Ticketwala<span className="text-red-600">+</span>
-        </Link>
-        <nav className="hidden gap-6 text-sm font-medium md:flex">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:text-red-600">
-              {n.label}
+    <Link href="/" className="flex items-center gap-3" aria-label="Ticket Wala home">
+      <span className="flex flex-col font-bold uppercase leading-[0.85] tracking-tight">
+        <span className="text-[22px]">Ticket</span>
+        <span className="text-[22px] text-tw-green">Wala+</span>
+      </span>
+      <span className="hidden h-10 w-px bg-white sm:block" />
+      <span className="hidden text-xs font-semibold uppercase leading-tight sm:block">
+        Tickets
+        <br />
+        anytime
+        <br />
+        anywhere!
+      </span>
+    </Link>
+  );
+}
+
+export default async function SiteHeader() {
+  const user = await getUser();
+  return (
+    <header className="bg-black">
+      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:px-6">
+        <Logo />
+        <nav className="ml-auto flex items-center gap-4 text-[15px] sm:gap-8" aria-label="Main">
+          <Link href="/#events" className="hidden hover:text-tw-green sm:inline">
+            Explore
+          </Link>
+          <Link href="/my-tickets" className="hover:text-tw-green">
+            My Tickets
+          </Link>
+          {user ? (
+            <div className="flex items-center gap-3">
+              <span className="hidden text-sm text-tw-muted md:inline">Hi, {user.full_name.split(" ")[0]}</span>
+              <form action={logout}>
+                <button className="rounded-full border border-tw-green px-4 py-1.5 text-sm text-tw-green hover:bg-tw-green hover:text-black">
+                  Sign out
+                </button>
+              </form>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="rounded-full bg-tw-green px-4 py-1.5 text-sm font-medium text-black hover:bg-tw-green-dark"
+            >
+              Sign in
             </Link>
-          ))}
+          )}
         </nav>
-        <div className="ml-auto flex items-center gap-3 text-sm">
-          <Link href="/login" className="hover:text-red-600">Sign in</Link>
-        </div>
       </div>
     </header>
   );

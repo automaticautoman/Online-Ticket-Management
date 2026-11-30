@@ -12,15 +12,15 @@ DECLARE
   t INT;
   failed BOOLEAN;
 BEGIN
-  -- Totals (BR-16): 2x3500 + 9000 = 16000, 10% off = 1600, +250 fee = 14650
-  ASSERT (SELECT total_amount FROM orders WHERE order_id = 1) = 14650, 'order 1 total';
+  -- Totals (BR-16): 2x3500 + 9000 = 16000, 10% off = 1600, +720 fee = 15120
+  ASSERT (SELECT total_amount FROM orders WHERE order_id = 1) = 15120, 'order 1 total';
   -- Tickets issued per unit (BR-18)
   ASSERT (SELECT count(*) FROM ticket t JOIN order_item oi USING (order_item_id) WHERE oi.order_id = 1) = 3, 'order 1 tickets';
   ASSERT (SELECT quantity_sold FROM ticket_category WHERE category_id = 1) = 3, 'stock reserved';
 
   -- BR-21: a second successful payment is rejected
   BEGIN
-    INSERT INTO payment (order_id, payment_method, amount, payment_status) VALUES (1, 'Card', 14650, 'Successful');
+    INSERT INTO payment (order_id, payment_method, amount, payment_status) VALUES (1, 'Card', 15120, 'Successful');
     RAISE EXCEPTION 'BR-21 not enforced';
   EXCEPTION WHEN unique_violation THEN NULL; END;
 
@@ -55,7 +55,7 @@ BEGIN
   -- ===== Cancel event 1 (BR-28, BR-30, BR-35, BR-37) =====
   PERFORM change_event_status(1, 'Cancelled', NULL, 1, NULL, 'Weather');
   ASSERT (SELECT count(*) FROM refund_request r JOIN orders o USING (order_id) WHERE o.event_id = 1) = 2, 'two auto refunds';
-  ASSERT (SELECT refund_amount FROM refund_request WHERE order_id = 1) = 14650, 'full refund incl. fee';
+  ASSERT (SELECT refund_amount FROM refund_request WHERE order_id = 1) = 15120, 'full refund incl. fee';
   ASSERT (SELECT bool_and(fee_deducted = 0) FROM refund_request), 'no fee';
   ASSERT (SELECT count(*) FROM notification WHERE event_id = 1) = 6, '2 users x 3 channels';
   ASSERT NOT (SELECT bool_or(is_valid) FROM ticket t JOIN order_item oi USING (order_item_id)

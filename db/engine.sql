@@ -325,6 +325,10 @@ BEGIN
        JOIN venue v2 ON v2.venue_id = e2.venue_id AND v2.city = vs.city
       WHERE src.event_id = p_source_event_id
         AND e2.status = 'Scheduled' AND e2.approved_by IS NOT NULL AND e2.event_date > now()
+        -- skip events the user already has tickets for
+        AND NOT EXISTS (SELECT 1 FROM orders ou
+                         WHERE ou.user_id = u.user_id AND ou.event_id = e2.event_id
+                           AND ou.order_status = 'Confirmed')
       ORDER BY e2.event_date
       LIMIT p_limit
    ) r
@@ -345,7 +349,7 @@ BEGIN
   v_msg := CASE NEW.new_status
     WHEN 'Cancelled' THEN format('%s has been cancelled. A full refund with no fee has been started for your order.', v_event.title)
     ELSE format('%s has been postponed to %s. Keep your ticket or take a full refund within 7 days.',
-                v_event.title, to_char(v_event.new_date, 'DD Mon YYYY HH24:MI'))
+                v_event.title, to_char(v_event.new_date AT TIME ZONE 'Asia/Karachi', 'FMDD Mon YYYY, FMHH12:MI AM'))
   END;
 
   -- BR-30: notify every affected ticket holder on all three channels.

@@ -19,6 +19,19 @@ npm run dev                  # http://localhost:3000
 
 Visit `/api/health` to confirm the app can reach the database.
 
+Demo buyers (after `db:seed`): `ali@example.test`, `fatima@example.test`, `hamza@example.test`, password `password123`.
+Ali's My Tickets page shows a postponed event (keep or refund choice), a cancelled event (automatic refund, voided QR) and recommendations.
+
+## Pages
+
+| Page | What it does |
+| --- | --- |
+| `/` | Featured event and the event grid, filterable by city, category and keyword |
+| `/event/[id]` | Event details, ticket categories with quantity steppers, location, similar events |
+| `/checkout` | Order summary, discount code, booking fee, payment method; places the order and a simulated payment in one transaction |
+| `/my-tickets` | Orders with QR tickets, refund progress, keep/refund choice for postponed events, recommendations, notifications |
+| `/login`, `/signup` | Buyer accounts (scrypt-hashed passwords, signed session cookie) |
+
 ## Project layout
 
 ```
@@ -50,12 +63,12 @@ src/
 | Recommendations in the same city and type with a discount code (BR-37) | `generate_recommendations()` |
 | Payout = sales minus commission minus refunds; held while refunds are open (BR-39 to BR-41) | `calculate_payout()` + `payout_guard` |
 
-Assumptions not fixed by the report are marked `ASSUMPTION` in `db/engine.sql`: 10% platform commission and a 10%, 14-day apology discount code.
+Assumptions not fixed by the report are marked `ASSUMPTION` in the code: 10% platform commission, a 10%, 14-day apology discount code (`db/engine.sql`), and a 5% booking fee (`src/lib/pricing.ts`). Payments are simulated; checkout has a switch to simulate a failed payment.
 
 ## Deploying to Vercel
 
 1. Import this repo at https://vercel.com/new.
 2. Add a Postgres database (Neon or Supabase from the Vercel Marketplace both work) or use your own.
-3. Set `DATABASE_URL`, `DATABASE_SSL=true` and `CRON_SECRET` under Project Settings > Environment Variables.
+3. Set `DATABASE_URL`, `DATABASE_SSL=true`, `SESSION_SECRET` and `CRON_SECRET` under Project Settings > Environment Variables.
 4. Run `npm run db:setup` (and optionally `db:seed`) once against that database from your machine.
 5. Deploy.

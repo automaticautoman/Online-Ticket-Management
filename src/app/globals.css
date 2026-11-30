@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-saira);
+  --color-tw-green: #2ecc71;
+  --color-tw-green-dark: #27ae60;
+  --color-tw-panel: #1d1e20;
+  --color-tw-line: #2b2d30;
+  --color-tw-muted: #a3a3a3;
+  --color-tw-red: #e74c3c;
+  --color-tw-amber: #f5b041;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: #000;
+  color: #fff;
+}
+
+/* Hide number spinners on quantity inputs. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
