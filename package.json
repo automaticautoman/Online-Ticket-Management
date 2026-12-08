@@ -9,7 +9,8 @@
     "lint": "eslint",
     "db:setup": "node --env-file=.env.local scripts/run-sql.mjs db/schema.sql db/engine.sql",
     "db:seed": "node --env-file=.env.local scripts/run-sql.mjs db/seeds/seed.sql",
-    "db:test": "node --env-file=.env.local scripts/run-sql.mjs db/tests/engine_test.sql"
+    "db:test": "node --env-file=.env.local scripts/run-sql.mjs db/tests/engine_test.sql",
+    "db:bundle": "node scripts/bundle-sql.mjs"
   },
   "dependencies": {
     "next": "15.5.29",

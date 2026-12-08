@@ -14,6 +14,7 @@ cp .env.example .env.local   # then set DATABASE_URL
 npm run db:setup             # creates all tables, triggers and views (wipes existing data)
 npm run db:seed              # sample users, events, orders
 npm run db:test              # checks the business rules and refund engine (rolls back)
+npm run db:bundle            # one-file SQL script for submission -> dist/ticketwala_database.sql
 npm run dev                  # http://localhost:3000
 ```
 
@@ -64,6 +65,17 @@ src/
 | Payout = sales minus commission minus refunds; held while refunds are open (BR-39 to BR-41) | `calculate_payout()` + `payout_guard` |
 
 Assumptions not fixed by the report are marked `ASSUMPTION` in the code: 10% platform commission, a 10%, 14-day apology discount code (`db/engine.sql`), and a 5% booking fee (`src/lib/pricing.ts`). Payments are simulated; checkout has a switch to simulate a failed payment.
+
+## Course submission (CS 341, Group 27)
+
+| Deliverable | Where it comes from |
+| --- | --- |
+| SQL script to create the database | `npm run db:bundle` writes `dist/ticketwala_database.sql` (schema, engine and sample data in one file). Run it with `psql -d ticketwala -f dist/ticketwala_database.sql`. |
+| Business-rule tests | `db/tests/engine_test.sql` (rolls back; prints `All engine checks passed`) |
+| Code ZIP | `git archive --format=zip -o ticketwala.zip HEAD` (no `node_modules` or secrets) |
+| Report and script guide | Submitted separately as Word/PDF: the final report follows the course's 8-section format; the SQL scripts guide explains every table, trigger, function and view. |
+
+The database objects at a glance: 19 tables, 17 indexes plus 2 partial unique indexes, 16 triggers, 6 stored functions (`change_event_status`, `apply_postponement_defaults`, `generate_recommendations`, `calculate_payout`, `recalc_order_totals`, `assert_staff_role`) and 3 views (`v_public_events`, `v_failed_refund_queue`, `v_event_sales`).
 
 ## Deploying to Vercel
 
