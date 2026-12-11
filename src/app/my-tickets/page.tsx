@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import QRCode from "qrcode";
+import AutoRefresh from "@/components/AutoRefresh";
 import { Notice, Panel, PanelHeading, StatusBadge, greenButton, outlineButton } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
 import { formatDate, formatDateTime, formatPKR } from "@/lib/format";
@@ -78,6 +79,7 @@ export default async function MyTicketsPage({ searchParams }: { searchParams: Se
 
   return (
     <>
+      <AutoRefresh />
       <Panel className="space-y-3">
         <PanelHeading as="h1">My Tickets</PanelHeading>
         <div className="space-y-2 px-1">
