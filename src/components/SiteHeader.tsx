@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getUser } from "@/lib/auth";
+import { getStaff, getUser } from "@/lib/auth";
 import { logout } from "@/app/login/actions";
 
 export function Logo() {
@@ -22,7 +22,7 @@ export function Logo() {
 }
 
 export default async function SiteHeader() {
-  const user = await getUser();
+  const [user, staff] = await Promise.all([getUser(), getStaff()]);
   return (
     <header className="bg-black">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-4 sm:px-6">
@@ -31,6 +31,11 @@ export default async function SiteHeader() {
           <Link href="/#events" className="hidden hover:text-tw-green sm:inline">
             Explore
           </Link>
+          {staff && (
+            <Link href="/admin" className="text-tw-amber hover:text-tw-green">
+              Admin
+            </Link>
+          )}
           <Link href="/my-tickets" className="hover:text-tw-green">
             My Tickets
           </Link>

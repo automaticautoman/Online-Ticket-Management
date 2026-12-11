@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/migrate.mjs --vercel && next build",
     "start": "next start",
     "lint": "eslint",
     "db:setup": "node --env-file=.env.local scripts/run-sql.mjs db/schema.sql db/engine.sql",
     "db:seed": "node --env-file=.env.local scripts/run-sql.mjs db/seeds/seed.sql",
-    "db:test": "node --env-file=.env.local scripts/run-sql.mjs db/tests/engine_test.sql"
+    "db:test": "node --env-file=.env.local scripts/run-sql.mjs db/tests/engine_test.sql",
+    "db:migrate": "node --env-file=.env.local scripts/migrate.mjs"
   },
   "dependencies": {
     "next": "15.5.29",
