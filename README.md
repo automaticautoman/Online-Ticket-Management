@@ -13,6 +13,7 @@ npm install
 cp .env.example .env.local   # then set DATABASE_URL
 npm run db:setup             # creates all tables, triggers and views (wipes existing data)
 npm run db:seed              # sample users, events, orders
+npm run db:migrate           # applies db/migrations/*.sql not yet applied (incl. the status-test accounts)
 npm run db:test              # checks the business rules and refund engine (rolls back)
 npm run dev                  # http://localhost:3000
 ```
@@ -31,6 +32,15 @@ Ali's My Tickets page shows a postponed event (keep or refund choice), a cancell
 | `/checkout` | Order summary, discount code, booking fee, payment method; places the order and a simulated payment in one transaction |
 | `/my-tickets` | Orders with QR tickets, refund progress, keep/refund choice for postponed events, recommendations, notifications |
 | `/login`, `/signup` | Buyer accounts (scrypt-hashed passwords, signed session cookie) |
+| `/admin/login`, `/admin` | Admin console: postpone or cancel the "Test:" events through `change_event_status()`, advance their refunds, create fresh test events |
+
+### Testing postponed and cancelled events
+
+Migration `001_status_test_account.sql` adds an Admin, `testadmin@ticketwala.test`, and a buyer, `tester@example.test` (both `password123`), who has paid tickets on three "Test:" events.
+Sign in to `/admin` as the Admin and postpone or cancel one, then sign in as the buyer and open My Tickets to see the notifications, the keep/refund choice or the automatic refund.
+The console only changes events from the Test Promotions organizer, so the seeded demo events stay as they are. "Create fresh test events" adds another three, since a cancelled event can't be reopened.
+
+Production builds on Vercel run `scripts/migrate.mjs --vercel` before `next build`, so new migrations reach the live database on deploy.
 
 ## Project layout
 

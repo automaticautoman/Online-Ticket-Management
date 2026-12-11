@@ -32,6 +32,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         </p>
         <p className="rounded-2xl bg-black px-4 py-3 text-xs text-tw-muted">
           Demo accounts: ali@example.test, fatima@example.test or hamza@example.test, password <code>password123</code>.
+          To test postponed and cancelled events, use tester@example.test (same password) with the{" "}
+          <Link href="/admin/login" className="text-tw-green underline">
+            Admin console
+          </Link>
+          .
         </p>
       </div>
     </Panel>
